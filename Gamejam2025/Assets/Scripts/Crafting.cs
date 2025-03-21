@@ -20,14 +20,23 @@ public class Crafting : MonoBehaviour
     public List<String> keyLogger;
     public String[] keys = {"z","q","s","d"}; //zzz
     public Dictionary<String, GameObject> recipes;
+    public Dictionary<String, Recipe> recipes2;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         keyLogger = new List<String>();
-        recipes = new Dictionary<string, GameObject>();
-        recipes.Add("zzz", pickaxe);
-        recipes.Add("qzq", shovel);
+        recipes = new Dictionary<string, GameObject>
+        {
+            { "zzz", pickaxe },
+            { "qzq", shovel }
+        };
+
+        recipes2 = new Dictionary<string, Recipe>
+        {
+            { "zzz", new Recipe{ resourcesNeeded = {}} },
+            { "qzq", new Recipe{ resourcesNeeded = {}} },
+        };
     }
 
     // Update is called once per frame
@@ -57,15 +66,4 @@ public class Crafting : MonoBehaviour
         }
     }
 
-    private static List<Recipe> LoadXml(string path)
-    {
-        return (
-            from entry in XElement.Load(path).Elements("entry")
-            select new Recipe
-            {
-                codeString = entry.Attribute("codeString").Value,
-                objectCrafted = entry.Attribute("objectCrafted").Value
-            }
-        ).ToList();
-    }
 }
