@@ -33,7 +33,6 @@ public class Crafting : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
         timer -= Time.deltaTime;
         
         if(Input.GetKeyDown(KeyCode.Space)){
@@ -47,6 +46,7 @@ public class Crafting : MonoBehaviour
             // Debug.Log("i pressed " + Input.inputString);
             keyLogger.Add(Input.inputString); //check if stack is overridden
         }
+        // if(loseState){SceneManager.LoadScene("loseScreen");}
     }
 
     public void Craft(){
