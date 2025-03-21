@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Xml.Linq;
 using Mono.Cecil.Cil;
+using UnityEditor.PackageManager.Requests;
 
 public class Crafting : MonoBehaviour
 {
@@ -37,6 +38,7 @@ public class Crafting : MonoBehaviour
         
         if(Input.GetKeyDown(KeyCode.Space)){
             Craft();
+            keyLogger.Clear();
         }
         else if(Input.anyKey && keys.Contains(Input.inputString)){
             if(keyLogger.Count() == 3){
