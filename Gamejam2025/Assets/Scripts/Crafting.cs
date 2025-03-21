@@ -36,15 +36,15 @@ public class Crafting : MonoBehaviour
         items = new Dictionary<string, Recipe>
         {
             {
-                "pickaxe", new Recipe{ 
+                "pickaxe", new Recipe{
                     resourcesNeeded = new Dictionary<string, int>{
                         {"iron", 1},
                         {"wood", 1}
                     }
-                } 
+                }
             },
-            { 
-                "shovel", new Recipe{ 
+            {
+                "shovel", new Recipe{
                     resourcesNeeded = {
                         {"iron", 1},
                         {"wood", 1}
