@@ -18,24 +18,39 @@ public class Crafting : MonoBehaviour
     public float timer = 10f;
     public bool loseState = false;
     public List<String> keyLogger;
-    public String[] keys = {"z","q","s","d"}; //zzz
+    public String[] keys = { "z", "q", "s", "d" }; //zzz
     public Dictionary<String, GameObject> recipes;
-    public Dictionary<String, Recipe> recipes2;
+    public Dictionary<String, Recipe> items;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         keyLogger = new List<String>();
+
         recipes = new Dictionary<string, GameObject>
         {
             { "zzz", pickaxe },
             { "qzq", shovel }
         };
 
-        recipes2 = new Dictionary<string, Recipe>
+        items = new Dictionary<string, Recipe>
         {
-            { "zzz", new Recipe{ resourcesNeeded = {}} },
-            { "qzq", new Recipe{ resourcesNeeded = {}} },
+            {
+                "pickaxe", new Recipe{ 
+                    resourcesNeeded = new Dictionary<string, int>{
+                        {"iron", 1},
+                        {"wood", 1}
+                    }
+                } 
+            },
+            { 
+                "shovel", new Recipe{ 
+                    resourcesNeeded = {
+                        {"iron", 1},
+                        {"wood", 1}
+                    }
+                }
+            },
         };
     }
 
@@ -43,13 +58,16 @@ public class Crafting : MonoBehaviour
     void Update()
     {
         timer -= Time.deltaTime;
-        
-        if(Input.GetKeyDown(KeyCode.Space)){
+
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
             Craft();
             keyLogger.Clear();
         }
-        else if(Input.anyKey && keys.Contains(Input.inputString)){
-            if(keyLogger.Count() == 3){
+        else if (Input.anyKey && keys.Contains(Input.inputString))
+        {
+            if (keyLogger.Count() == 3)
+            {
                 keyLogger.Remove(keyLogger.First());
             }
             // Debug.Log("i pressed " + Input.inputString);
@@ -58,10 +76,15 @@ public class Crafting : MonoBehaviour
          if(loseState){Menu_Manager.Change_scene("Lose_Screen");}
     }
 
-    public void Craft(){
-        String recipe = String.Join("",keyLogger);
-        if(recipes.Keys.Contains(recipe)){
-            Instantiate(recipes.GetValueOrDefault(recipe));
+    public void Craft()
+    {
+        String recipe = String.Join("", keyLogger);
+        if (recipes.Keys.Contains(recipe))
+        {
+            var selectedRecipe = recipes.GetValueOrDefault(recipe);
+            // ifhasenough
+                Instantiate(selectedRecipe);
+                // remove items
             Debug.Log("here");
         }
     }
