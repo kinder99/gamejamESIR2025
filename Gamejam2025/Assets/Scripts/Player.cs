@@ -9,7 +9,7 @@ using System.Collections;
 
 public class Movement : MonoBehaviour
 {
-    public float moveSpeed = 5;
+    public float moveSpeed = 4f;
     
 
     public Vector3 velocity;
@@ -29,9 +29,12 @@ public class Movement : MonoBehaviour
         float horizontal = Input.GetAxisRaw("Horizontal");
         float vertical = Input.GetAxisRaw("Vertical");
 
-        Vector3 targetVelocity = new Vector2(horizontal* moveSpeed * Time.deltaTime, vertical* moveSpeed * Time.deltaTime);
+        Vector3 dir = new Vector2(horizontal, vertical).normalized;
 
-        velocity = Vector3.SmoothDamp(velocity, targetVelocity, ref reference, 0.05f);
+        //Vector3 targetVelocity = new Vector2(horizontal* moveSpeed * Time.fixedDeltaTime, vertical* moveSpeed * Time.fixedDeltaTime);
+
+        velocity = Vector3.SmoothDamp(velocity, moveSpeed * Time.deltaTime * dir, ref reference, 0.05f);
+
 
         transform.position += velocity;
 
@@ -65,6 +68,7 @@ public class Movement : MonoBehaviour
         //Interaction with rocks
         if (Input.GetKeyDown(KeyCode.Space))
         {
+            Debug.Log("space");
             //Mine the rock
             float posX = ((int)Math.Abs(transform.position.x)+0.5f) * transform.position.x/Math.Abs(transform.position.x);
             float posY = ((int)Math.Abs(transform.position.y-0.5f)+0.5f) * transform.position.y/Math.Abs(transform.position.y);

@@ -147,7 +147,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      bougie_1_0: -6459717626601395801
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
