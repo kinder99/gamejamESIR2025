@@ -11,6 +11,14 @@ public class Crafting : MonoBehaviour
     public List<GameObject> m_objects;
     public List<GameObject> m_iron;
     public List<GameObject> m_wood;
+    public GameObject iron;
+    public GameObject wood;
+    public GameObject dirt;
+    public GameObject diamond;
+    public GameObject gold;
+    public GameObject coal;
+    public GameObject mithril;
+    public GameObject bluestone;
     public GameObject pickaxe;
     public GameObject shovel;
     public GameObject sword;
