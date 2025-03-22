@@ -18,6 +18,7 @@ public class Crafting : MonoBehaviour
     public Animator animator;
     public List<Order> m_orders;
     public List<GameObject> m_objects;
+    public List<GameObject> curObjects;
     public List<GameObject> m_iron;
     public List<GameObject> m_wood;
     public GameObject iron;
@@ -166,6 +167,10 @@ public class Crafting : MonoBehaviour
         {
             string name = Craft();
             keyLogger.Clear();
+            foreach (var item in curObjects)
+            {
+                Destroy(item);
+            }
             for (int i = 0; i < m_orders.Count; i++)
             {
                 if (m_orders[i].wantedItem.name == name)
@@ -184,6 +189,34 @@ public class Crafting : MonoBehaviour
         }
         else if (Input.anyKey && keys.Contains(Input.inputString))
         {
+            switch(Input.inputString){
+                case "a":
+                curObjects.Add(Instantiate(iron, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                break;
+                case "z":
+                curObjects.Add(Instantiate(wood, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                break;
+                case "e":
+                curObjects.Add(Instantiate(dirt, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                break;
+                case "r":
+                curObjects.Add(Instantiate(diamond, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                break;
+                case "t":
+                curObjects.Add(Instantiate(gold, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                break;
+                case "y":
+                curObjects.Add(Instantiate(coal, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                break;
+                case "u":
+                curObjects.Add(Instantiate(mithril, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                break;
+                case "i":
+                curObjects.Add(Instantiate(bluestone, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                break;
+            }
+                
+
             if (keyLogger.Count() == 3)
             {
                 keyLogger.Remove(keyLogger.First());
@@ -204,7 +237,8 @@ public class Crafting : MonoBehaviour
             if (HasEnoughResourcesFor(selectedRecipe))
             {
                 Debug.Log("craft");
-                Instantiate(selectedRecipe.item);
+                curObjects.Add(Instantiate(selectedRecipe.item));
+
                 ConsumeResourcesFor(selectedRecipe);
             }
             return selectedRecipe.item.name;
