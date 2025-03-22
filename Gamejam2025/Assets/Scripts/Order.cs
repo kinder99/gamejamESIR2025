@@ -1,6 +1,4 @@
 using System;
-using System.Data;
-using Microsoft.Unity.VisualStudio.Editor;
 using UnityEngine;
 
 public class Order : MonoBehaviour

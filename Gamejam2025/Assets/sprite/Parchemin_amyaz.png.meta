@@ -172,7 +172,9 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Parchemin_amyaz_0: 8683595722604036755
+      Parchemin_amyaz_1: -329715009634037354
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,10 +1,5 @@
 using System;
-using System.Collections.Generic;
-using TreeEditor;
-using Unity.VisualScripting;
-using UnityEditor;
 using UnityEngine;
-using UnityEngine.UIElements;
 using System.Collections;
 
 public class Movement : MonoBehaviour
