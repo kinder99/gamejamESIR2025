@@ -65,13 +65,13 @@ public class Crafting : MonoBehaviour
         timer -= Time.deltaTime;
         cooldown -= Time.deltaTime;
         scoreText.text = score.ToString();
-        if (cooldown <= 0f && m_orders.Count <= 6)
+        if (cooldown <= 0f && m_orders.Count <= 5)
         {
             cooldown = 5f;
             int item = UnityEngine.Random.Range(0, m_objects.Count);
             Order order = Create(m_objects[item]);
             var renderer = order.GetComponent<SpriteRenderer>();
-            renderer.color = new Color(255 * item, 0, 0);
+            //renderer.color = new Color(255 * item, 0, 0);
             m_orders.Add(order);
         }
 

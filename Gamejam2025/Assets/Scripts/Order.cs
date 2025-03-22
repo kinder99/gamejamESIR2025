@@ -1,5 +1,6 @@
 using System;
 using System.Data;
+using Microsoft.Unity.VisualStudio.Editor;
 using UnityEngine;
 
 public class Order : MonoBehaviour
@@ -13,6 +14,8 @@ public class Order : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        gameObject.GetComponent<SpriteRenderer>().sprite = wantedItem.GetComponent<SpriteRenderer>().sprite;
+        gameObject.GetComponent<SpriteRenderer>().transform.localScale *= 2;
     }
 
     // Update is called once per frame

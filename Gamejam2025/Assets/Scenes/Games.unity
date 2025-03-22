@@ -659,7 +659,6 @@ GameObject:
   m_Component:
   - component: {fileID: 829870866}
   - component: {fileID: 829870865}
-  - component: {fileID: 829870867}
   m_Layer: 0
   m_Name: Square
   m_TagString: Untagged
@@ -737,20 +736,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1959975223}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &829870867
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 829870864}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6b38a96aba3c34f169a4092bcdccfb4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Size: 0.5
-  child: {fileID: 144034192}
 --- !u!1 &1043693755
 GameObject:
   m_ObjectHideFlags: 0
@@ -1220,7 +1205,7 @@ MonoBehaviour:
   - {fileID: 8846273553119877201, guid: 75d22983acbd63d46969750567ee369c, type: 3}
   - {fileID: 685363844149721785, guid: 4820993ff677ab34593eb224d4ced671, type: 3}
   candle: {fileID: 144034192}
-  timer: 10
+  timer: 1000
   loseState: 0
   keyLogger: []
   keys:
