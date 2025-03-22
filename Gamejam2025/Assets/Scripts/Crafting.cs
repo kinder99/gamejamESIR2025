@@ -146,7 +146,8 @@ public class Crafting : MonoBehaviour
         }
         
         animator.SetInteger("Timer",(int)timer);
-        //scoreText.text = score.ToString();
+        cooldown -= Time.deltaTime;
+        // scoreText.text = score.ToString();
         if (cooldown <= 0f && m_orders.Count <= 5)
         {
             cooldown = 2.5f;
