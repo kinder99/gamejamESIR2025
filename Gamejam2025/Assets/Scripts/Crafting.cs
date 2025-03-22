@@ -104,7 +104,7 @@ public class Crafting : MonoBehaviour
             // Debug.Log("i pressed " + Input.inputString);
             keyLogger.Add(Input.inputString); //check if stack is overridden
         }
-        
+
         if(timer <= 0f){loseState = true;}
         if(loseState) { Menu_Manager.Change_scene("Lose_Screen"); }
     }
