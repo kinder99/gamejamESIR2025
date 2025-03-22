@@ -6,6 +6,8 @@ using Unity.VisualScripting;
 using TMPro;
 public class Crafting : MonoBehaviour
 {
+
+
     public Animator animator;
     public List<Order> m_orders;
     public List<GameObject> m_objects;
@@ -48,6 +50,8 @@ public class Crafting : MonoBehaviour
     public float cooldown = 0.05f;
     public static UnityEngine.Object order;
     public int score = 0;
+    public int boredomScore = 10;
+    public GameObject boredomGauge;
     public TextMeshProUGUI scoreText;
     public int multiplier = 1;
 
@@ -61,35 +65,35 @@ public class Crafting : MonoBehaviour
 
         recipes = new Dictionary<string, Recipe> {
     {
-        "az", ScriptableObject.CreateInstance<Recipe>().Init(pickaxe, new Dictionary<string, int>
+        "az", ScriptableObject.CreateInstance<Recipe>().Init(pickaxe,2, new Dictionary<string, int>
         {
             { "iron", 1 },
             { "wood", 1 }
         })
     },
     {
-        "za", ScriptableObject.CreateInstance<Recipe>().Init(shovel, new Dictionary<string, int>
+        "za", ScriptableObject.CreateInstance<Recipe>().Init(shovel,2, new Dictionary<string, int>
         {
             { "iron", 1 },
             { "wood", 1 }
         })
     },
     {
-        "aaz", ScriptableObject.CreateInstance<Recipe>().Init(sword, new Dictionary<string, int>
+        "aaz", ScriptableObject.CreateInstance<Recipe>().Init(sword,1, new Dictionary<string, int>
         {
             { "iron", 2 },
             { "wood", 1 }
         })
     },
     {
-        "eey", ScriptableObject.CreateInstance<Recipe>().Init(smallFurnace, new Dictionary<string, int>
+        "eey", ScriptableObject.CreateInstance<Recipe>().Init(smallFurnace,1, new Dictionary<string, int>
         {
             { "dirt", 2 },
             { "coal", 1 }
         })
     },
     {
-        "rtu", ScriptableObject.CreateInstance<Recipe>().Init(collier, new Dictionary<string, int>
+        "rtu", ScriptableObject.CreateInstance<Recipe>().Init(collier,-2, new Dictionary<string, int>
         {
             { "diamond", 1 },
             { "gold", 1 },
@@ -97,14 +101,14 @@ public class Crafting : MonoBehaviour
         })
     },
     {
-        "zzy", ScriptableObject.CreateInstance<Recipe>().Init(miTable, new Dictionary<string, int>
+        "zzy", ScriptableObject.CreateInstance<Recipe>().Init(miTable,-3, new Dictionary<string, int>
         {
             { "wood", 2 },
             { "coal", 1 }
         })
     },
     {
-        "ari", ScriptableObject.CreateInstance<Recipe>().Init(foreuse, new Dictionary<string, int>
+        "ari", ScriptableObject.CreateInstance<Recipe>().Init(foreuse,-2, new Dictionary<string, int>
         {
             { "iron", 1 },
             { "diamond", 1 },
@@ -112,7 +116,7 @@ public class Crafting : MonoBehaviour
         })
     },
     {
-        "ayi", ScriptableObject.CreateInstance<Recipe>().Init(lamp, new Dictionary<string, int>
+        "ayi", ScriptableObject.CreateInstance<Recipe>().Init(lamp,-1, new Dictionary<string, int>
         {
             { "iron", 1 },
             { "coal", 1 },
@@ -120,7 +124,7 @@ public class Crafting : MonoBehaviour
         })
     },
     {
-        "atu", ScriptableObject.CreateInstance<Recipe>().Init(armure, new Dictionary<string, int>
+        "atu", ScriptableObject.CreateInstance<Recipe>().Init(armure,3, new Dictionary<string, int>
         {
             { "iron", 1 },
             { "gold", 1 },
@@ -128,7 +132,7 @@ public class Crafting : MonoBehaviour
         })
     },
     {
-        "rtt", ScriptableObject.CreateInstance<Recipe>().Init(anneau, new Dictionary<string, int>
+        "rtt", ScriptableObject.CreateInstance<Recipe>().Init(anneau,-1, new Dictionary<string, int>
         {
             { "diamond", 1 },
             { "gold", 2 },
@@ -176,10 +180,10 @@ public class Crafting : MonoBehaviour
                     }
                     m_orders[i].checkOrderClear(name);
                     m_orders.RemoveAt(i);
+                    score += 10 * multiplier * ((boredomScore - 10) * (boredomScore - 10) / 10 + 10);
                     break;
                 }
             }
-            score += 10 * multiplier;
             timer += 5f;
         }
         else if (Input.anyKey && keys.Contains(Input.inputString))
@@ -233,8 +237,13 @@ public class Crafting : MonoBehaviour
             {
                 Debug.Log("craft");
                 curObjects.Add(Instantiate(selectedRecipe.item));
-
                 ConsumeResourcesFor(selectedRecipe);
+                boredomScore -= selectedRecipe.boredomValue;
+                boredomScore = Math.Max(0,boredomScore);
+                boredomScore = Math.Min(20,boredomScore);
+                Gauge o = boredomGauge.GetComponent<Gauge>();
+                o.Size = boredomScore / 20.0f;
+                Debug.Log(o.Size);
             }
             return selectedRecipe.item.name;
             // remove items
