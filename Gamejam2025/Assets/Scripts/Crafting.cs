@@ -10,10 +10,13 @@ using UnityEditor.PackageManager.Requests;
 using Unity.Mathematics;
 using Unity.VisualScripting;
 using TreeEditor;
+using UnityEngine.UI;
+using TMPro;
 public class Crafting : MonoBehaviour
 {
     public List<Order> m_orders;
     public List<GameObject> m_objects;
+    public GameObject candle;
     public float timer = 10f;
     public bool loseState = false;
     public List<string> keyLogger;
@@ -23,8 +26,11 @@ public class Crafting : MonoBehaviour
         {"wood",10},
         {"iron",10},
     };
-    public float cooldown = 5f;
+    public float cooldown = 0.05f;
     public static UnityEngine.Object order;
+    public int score = 0;
+    public TextMeshProUGUI scoreText;
+    public int multiplier = 1;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -58,6 +64,7 @@ public class Crafting : MonoBehaviour
     {
         timer -= Time.deltaTime;
         cooldown -= Time.deltaTime;
+        scoreText.text = score.ToString();
         if (cooldown <= 0f && m_orders.Count <= 6)
         {
             cooldown = 5f;
@@ -85,7 +92,8 @@ public class Crafting : MonoBehaviour
                     break;
                 }
             }
-
+            score += 10 * multiplier;
+            timer += 5f;
         }
         else if (Input.anyKey && keys.Contains(Input.inputString))
         {
@@ -96,8 +104,9 @@ public class Crafting : MonoBehaviour
             // Debug.Log("i pressed " + Input.inputString);
             keyLogger.Add(Input.inputString); //check if stack is overridden
         }
-
-        if (loseState) { Menu_Manager.Change_scene("Lose_Screen"); }
+        
+        if(timer <= 0f){loseState = true;}
+        if(loseState) { Menu_Manager.Change_scene("Lose_Screen"); }
     }
 
     public string Craft()
