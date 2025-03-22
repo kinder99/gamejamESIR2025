@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Planche_chene_64x64_0: 4669215110031590721
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

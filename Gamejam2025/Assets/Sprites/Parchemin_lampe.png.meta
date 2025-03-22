@@ -159,7 +159,9 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Parchemin_lampe_0: 3715661874026513297
+      Parchemin_lampe_1: -8138021638850506260
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
