@@ -7,13 +7,12 @@ using UnityEngine.SceneManagement;
 using System.Xml.Linq;
 using Mono.Cecil.Cil;
 using UnityEditor.PackageManager.Requests;
+using Unity.Mathematics;
+using Unity.VisualScripting;
 public class Crafting : MonoBehaviour
 {
-    public List<GameObject> m_orders;
-    public List<GameObject> m_iron;
-    public List<GameObject> m_wood;
-    public GameObject pickaxe;
-    public GameObject shovel;
+    public List<Order> m_orders;
+    public List<GameObject> m_objects;
     public float timer = 10f;
     public bool loseState = false;
     public List<String> keyLogger;
@@ -23,35 +22,46 @@ public class Crafting : MonoBehaviour
         {"wood",10},
         {"iron",10},
     };
+    public float cooldown = 5f;
+    public static UnityEngine.Object order;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         keyLogger = new List<String>();
+        order = Resources.Load("Prefabs/order");
 
-        recipes = new Dictionary<string, Recipe> {
-    {
-        "zzz", ScriptableObject.CreateInstance<Recipe>().Init(pickaxe, new Dictionary<string, int>
-        {
-            { "iron", 1 },
-            { "wood", 1 }
-        })
-    },
-    {
-        "qzq", ScriptableObject.CreateInstance<Recipe>().Init(shovel, new Dictionary<string, int>
-        {
-            { "iron", 1 },
-            { "wood", 1 }
-        })
-    }
-};
+        recipes = new Dictionary<string, Recipe> { //follow google sheets for indexes of list cuz this is annoying
+            {
+                "zzz", ScriptableObject.CreateInstance<Recipe>().Init(m_objects[0], new Dictionary<string, int>
+                {
+                    { "iron", 1 },
+                    { "wood", 1 }
+                })
+            },
+            {
+                "qzq", ScriptableObject.CreateInstance<Recipe>().Init(m_objects[1], new Dictionary<string, int>
+                {
+                    { "iron", 1 },
+                    { "wood", 1 }
+                })
+            }
+        };
+
     }
 
     // Update is called once per frame
     void Update()
     {
         timer -= Time.deltaTime;
+        cooldown -= Time.deltaTime;
+        if(cooldown <= 0f){
+            int item =  UnityEngine.Random.Range(0,m_objects.Count);
+            Order order = Create(m_objects[0]);
+            m_orders.Add(order);
+            cooldown = 5f;
+        }
 
         if (Input.GetKeyDown(KeyCode.Space))
         {
@@ -67,7 +77,14 @@ public class Crafting : MonoBehaviour
             // Debug.Log("i pressed " + Input.inputString);
             keyLogger.Add(Input.inputString); //check if stack is overridden
         }
-         if(loseState){Menu_Manager.Change_scene("Lose_Screen");}
+        if(m_orders.Count != 0){
+            foreach (var item in m_orders)
+            {
+                item.checkOrderClear();
+            }
+        }
+
+        if(loseState){Menu_Manager.Change_scene("Lose_Screen");}
     }
 
     public void Craft()
@@ -100,6 +117,13 @@ public class Crafting : MonoBehaviour
             resources[k] -= r.resourcesNeeded[k];
             
         }
+    }
+
+    public static Order Create(GameObject obj){
+        GameObject newObj = Instantiate(order) as GameObject;
+        Order newOrder = newObj.GetComponent<Order>();
+        newOrder.setItem(obj);
+        return newOrder;
     }
 
 }

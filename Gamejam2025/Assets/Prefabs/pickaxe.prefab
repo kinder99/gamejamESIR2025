@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2826804992113358479}
   m_Layer: 0
   m_Name: pickaxe
-  m_TagString: Untagged
+  m_TagString: pickaxe
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
