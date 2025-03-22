@@ -33,7 +33,7 @@ public class Crafting : MonoBehaviour
     public float timer = 10f;
     public bool loseState = false;
     public List<String> keyLogger;
-    public String[] keys = { "z", "q", "s", "d" }; //zzz
+    public String[] keys = {"a","z","e","r","t","y","u","i"}; //zzz
     public Dictionary<String, Recipe> recipes;
     public Dictionary<String, int> resources = new(){
         {"iron",10},
@@ -61,35 +61,35 @@ public class Crafting : MonoBehaviour
 
         recipes = new Dictionary<string, Recipe> {
     {
-        "zzz", ScriptableObject.CreateInstance<Recipe>().Init(pickaxe, new Dictionary<string, int>
+        "az", ScriptableObject.CreateInstance<Recipe>().Init(pickaxe, new Dictionary<string, int>
         {
             { "iron", 1 },
             { "wood", 1 }
         })
     },
     {
-        "zzq", ScriptableObject.CreateInstance<Recipe>().Init(shovel, new Dictionary<string, int>
+        "za", ScriptableObject.CreateInstance<Recipe>().Init(shovel, new Dictionary<string, int>
         {
             { "iron", 1 },
             { "wood", 1 }
         })
     },
     {
-        "zzs", ScriptableObject.CreateInstance<Recipe>().Init(sword, new Dictionary<string, int>
+        "aaz", ScriptableObject.CreateInstance<Recipe>().Init(sword, new Dictionary<string, int>
         {
             { "iron", 2 },
             { "wood", 1 }
         })
     },
     {
-        "zzd", ScriptableObject.CreateInstance<Recipe>().Init(smallFurnace, new Dictionary<string, int>
+        "eey", ScriptableObject.CreateInstance<Recipe>().Init(smallFurnace, new Dictionary<string, int>
         {
             { "dirt", 2 },
             { "coal", 1 }
         })
     },
     {
-        "zqz", ScriptableObject.CreateInstance<Recipe>().Init(collier, new Dictionary<string, int>
+        "rtu", ScriptableObject.CreateInstance<Recipe>().Init(collier, new Dictionary<string, int>
         {
             { "diamond", 1 },
             { "gold", 1 },
@@ -97,14 +97,14 @@ public class Crafting : MonoBehaviour
         })
     },
     {
-        "zqq", ScriptableObject.CreateInstance<Recipe>().Init(miTable, new Dictionary<string, int>
+        "zzy", ScriptableObject.CreateInstance<Recipe>().Init(miTable, new Dictionary<string, int>
         {
             { "wood", 2 },
             { "coal", 1 }
         })
     },
     {
-        "zqs", ScriptableObject.CreateInstance<Recipe>().Init(foreuse, new Dictionary<string, int>
+        "ari", ScriptableObject.CreateInstance<Recipe>().Init(foreuse, new Dictionary<string, int>
         {
             { "iron", 1 },
             { "diamond", 1 },
@@ -112,7 +112,7 @@ public class Crafting : MonoBehaviour
         })
     },
     {
-        "zqd", ScriptableObject.CreateInstance<Recipe>().Init(lamp, new Dictionary<string, int>
+        "ayi", ScriptableObject.CreateInstance<Recipe>().Init(lamp, new Dictionary<string, int>
         {
             { "iron", 1 },
             { "coal", 1 },
@@ -120,7 +120,7 @@ public class Crafting : MonoBehaviour
         })
     },
     {
-        "zsz", ScriptableObject.CreateInstance<Recipe>().Init(armure, new Dictionary<string, int>
+        "atu", ScriptableObject.CreateInstance<Recipe>().Init(armure, new Dictionary<string, int>
         {
             { "iron", 1 },
             { "gold", 1 },
@@ -128,7 +128,7 @@ public class Crafting : MonoBehaviour
         })
     },
     {
-        "zsq", ScriptableObject.CreateInstance<Recipe>().Init(anneau, new Dictionary<string, int>
+        "rtt", ScriptableObject.CreateInstance<Recipe>().Init(anneau, new Dictionary<string, int>
         {
             { "diamond", 1 },
             { "gold", 2 },
