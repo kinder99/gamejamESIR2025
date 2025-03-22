@@ -31,6 +31,7 @@ public class Crafting : MonoBehaviour
     {
         keyLogger = new List<String>();
         order = Resources.Load("Prefabs/order");
+        Debug.Log(order);
 
         recipes = new Dictionary<string, Recipe> { //follow google sheets for indexes of list cuz this is annoying
             {
@@ -119,7 +120,7 @@ public class Crafting : MonoBehaviour
         }
     }
 
-    public static Order Create(GameObject obj){
+    public Order Create(GameObject obj){
         GameObject newObj = Instantiate(order) as GameObject;
         Order newOrder = newObj.GetComponent<Order>();
         newOrder.setItem(obj);
