@@ -23,6 +23,8 @@ public class Movement : MonoBehaviour
     public GameObject rockManager;
     public GameObject gnome_beta_4_11;
 
+    private Boolean moleImmunity = false;
+
     private void Update()
     {
         // Récupérer les inputs
@@ -30,14 +32,18 @@ public class Movement : MonoBehaviour
         float vertical = Input.GetAxisRaw("Vertical");
 
         Vector3 dir = new Vector2(horizontal, vertical).normalized;
+        if (dir != Vector3.zero)
+        {
+            facing = dir;
+        }
 
         velocity = Vector3.SmoothDamp(velocity, moveSpeed * Time.deltaTime * dir, ref reference, 0.05f);
         transform.position += velocity;
 
-        animator.SetBool("Right", dir.x > 0);
-        animator.SetBool("Left", dir.x < 0);
-        animator.SetBool("Up", dir.y > 0);
-        animator.SetBool("Down", dir.y < 0);
+        animator.SetBool("Right", facing.x > 0);
+        animator.SetBool("Left", facing.x < 0);
+        animator.SetBool("Up", facing.y > 0);
+        animator.SetBool("Down", facing.y < 0);
         animator.SetBool("Mining", false);
         animator.SetBool("Idle", dir == Vector3.zero);
 
@@ -50,7 +56,7 @@ public class Movement : MonoBehaviour
             float posY = ((int)Math.Abs(transform.position.y - 0.5f) + 0.5f) * transform.position.y / Math.Abs(transform.position.y);
 
             Vector3 position = new Vector3(posX, posY, 0);
-            Vector3 hitPosition = position + dir;
+            Vector3 hitPosition = position + facing;
 
             GameObject[] irons = GameObject.FindGameObjectsWithTag("iron");
             foreach (GameObject iron in irons)
@@ -71,9 +77,39 @@ public class Movement : MonoBehaviour
                 }
             }
 
+            GameObject[] trees = GameObject.FindGameObjectsWithTag("tree");
+            foreach (GameObject tree in trees)
+            {
+                if (tree.transform.position == hitPosition){
+                    //Debug.Log("Arbre détruit");
+                    Destroy(tree);
+                    // AJOUTER UN AU COMPTEUR DE BOIS !!!!!!!!!
+                }
+            }
+
+            
             animator.SetBool("Mining", true);
             StartCoroutine(waiter());
 
+        }
+
+        if (!moleImmunity){
+            //Interaction with the moles
+            GameObject[] moles = GameObject.FindGameObjectsWithTag("mole");
+            float posiX = ((int)Math.Abs(transform.position.x) + 0.5f) * transform.position.x / Math.Abs(transform.position.x);
+            float posiY = ((int)Math.Abs(transform.position.y - 0.5f) + 0.5f) * transform.position.y / Math.Abs(transform.position.y);
+            Vector3 playerposition = new Vector3(posiX, posiY, 0);
+
+            foreach (GameObject mole in moles)
+                {
+                    if (mole.transform.position == playerposition){
+                        mole.GetComponent<Mole>().jumpOut();
+                        // RETIRER UN OU DEUX RESSOURCES
+                        Debug.Log("JE TE RETIRE DES RESSOURCESSSSS");
+                        moleImmunity = true;
+                        StartCoroutine(waiterbis(mole));
+                    }
+                }
         }
 
         //Escape the mines
@@ -86,5 +122,12 @@ public class Movement : MonoBehaviour
     {
         yield return new WaitForSeconds(0.4f);
         animator.SetBool("Mining", false);
+    }
+
+    IEnumerator waiterbis(GameObject mole)
+    {
+        yield return new WaitForSeconds(0.4f);
+        Destroy(mole);
+        moleImmunity = false;
     }
 }

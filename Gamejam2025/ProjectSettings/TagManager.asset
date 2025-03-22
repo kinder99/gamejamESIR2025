@@ -17,6 +17,8 @@ TagManager:
   - anneau
   - dirt
   - iron
+  - tree
+  - mole
   layers:
   - Default
   - TransparentFX
