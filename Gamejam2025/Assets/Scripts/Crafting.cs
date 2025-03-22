@@ -7,7 +7,7 @@ using UnityEngine.SceneManagement;
 using System.Xml.Linq;
 using Mono.Cecil.Cil;
 using UnityEditor.PackageManager.Requests;
-
+ 
 public class Crafting : MonoBehaviour
 {
     public List<GameObject> m_orders;
@@ -46,7 +46,7 @@ public class Crafting : MonoBehaviour
             // Debug.Log("i pressed " + Input.inputString);
             keyLogger.Add(Input.inputString); //check if stack is overridden
         }
-        // if(loseState){SceneManager.LoadScene("loseScreen");}
+         if(loseState){Menu_Manager.Change_scene("Lose_Screen");}
     }
 
     public void Craft(){

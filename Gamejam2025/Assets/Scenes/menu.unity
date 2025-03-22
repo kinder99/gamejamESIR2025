@@ -210,7 +210,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: Game
+          m_StringArgument: Shop
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &158455293
@@ -481,8 +481,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -14.456543, y: 3.7966309}
-  m_SizeDelta: {x: 1199, y: 586}
+  m_AnchoredPosition: {x: -12.878296, y: -0.0008544922}
+  m_SizeDelta: {x: 1202.2, y: 552.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1597340619
 MonoBehaviour:
@@ -504,7 +504,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: -834537909, guid: ff5b48d32edb3384bbe749d8ac3cf218, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -557,7 +557,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 555.28845, y: 270.33212}
+  m_AnchoredPosition: {x: 558.4668, y: 249.63565}
   m_SizeDelta: {x: 59.5098, y: 52.9288}
   m_Pivot: {x: 0.4999988, y: 0.50000054}
 --- !u!114 &2068670711

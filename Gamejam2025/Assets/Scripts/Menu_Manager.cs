@@ -1,12 +1,12 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-public class Manager : MonoBehaviour
+public class Menu_Manager : MonoBehaviour
 {
-    public void Change_scene(string _sceneName)
+    static public void Change_scene(string _sceneName)
     {
         SceneManager.LoadScene(_sceneName);
     }
-    public void Quit()
+    static public void Quit()
     {
         Application.Quit();
     }
