@@ -20,8 +20,8 @@ public class Crafting : MonoBehaviour
     public String[] keys = { "z", "q", "s", "d" }; //zzz
     public Dictionary<String, Recipe> recipes;
     public Dictionary<String, int> resources = new(){
-        {"wood",1},
-        {"iron",1},
+        {"wood",10},
+        {"iron",10},
     };
 
 
@@ -77,7 +77,8 @@ public class Crafting : MonoBehaviour
         {
             var selectedRecipe = recipes.GetValueOrDefault(recipe);
             if (HasEnoughResourcesFor(selectedRecipe)){
-                Instantiate(selectedRecipe);
+                Debug.Log("craft");
+                Instantiate(selectedRecipe.item);
                 ConsumeResourcesFor(selectedRecipe);
             }
             // remove items

@@ -11,6 +11,21 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Shop.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/Games.unity
+    guid: 79386a605d4be457cb51b8cac61f4afd
+  - enabled: 1
+    path: Assets/Scenes/Lose_Screen.unity
+    guid: 3852c5962d711a64891100390b07fce5
+  - enabled: 1
+    path: Assets/Scenes/menu.unity
+    guid: e8d527a607aad7d4a97bb05c2bc4a2bc
+  - enabled: 1
+    path: Assets/Scenes/player_test.unity
+    guid: 27946c3bf7d504962955e00a0a6746a9
+  - enabled: 1
+    path: Assets/Scenes/SampleScene.unity
+    guid: 92f97de745f884f26bb0faefc544973a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
