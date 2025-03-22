@@ -43,7 +43,7 @@ public class Crafting : MonoBehaviour
     public List<String> keyLogger;
     public String[] keys = {"a","z","e","r","t","y","u","i"}; //zzz
     public Dictionary<String, Recipe> recipes;
-    public Dictionary<String, int> resources = new(){
+    public static Dictionary<String, int> resources = new(){
         {"iron",10},
         {"wood",10},
         {"dirt",10},

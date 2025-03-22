@@ -56,6 +56,9 @@ public class Movement : MonoBehaviour
                     //Debug.Log("Fer détruit");
                     Destroy(iron);
                     // AJOUTER UN AU COMPTEUR DE FER !!!!!!!!!
+                    Crafting.resources["iron"] += 1;
+                    Debug.Log("Iron : " + Crafting.resources["iron"]);
+
                 }
             }
 
@@ -63,8 +66,11 @@ public class Movement : MonoBehaviour
             foreach (GameObject dirt in dirts)
             {
                 if (dirt.transform.position == hitPosition){
-                    //Debug.Log("Fer détruit");
+                    //Debug.Log("Dirt détruit");
                     Destroy(dirt);
+                    Crafting.resources["dirt"] += 1;
+
+                    Debug.Log("Dirt : " + Crafting.resources["dirt"]);
                 }
             }
 

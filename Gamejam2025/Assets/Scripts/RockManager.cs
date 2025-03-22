@@ -81,8 +81,8 @@ public class RockManager : MonoBehaviour
 
         int temp = UnityEngine.Random.Range(1,20000);
         float x = (float)(numberOfBlock-BlockExisting)/(float)numberOfBlock*100;
-        Debug.Log((0.01f*x+0.1f*x*x)/100);
-        Debug.Log(temp);
+        // Debug.Log((0.01f*x+0.1f*x*x)/100);
+        // Debug.Log(temp);
         if ((0.01f*x+0.1f*x*x)/100 > temp){
             //Debug.Log("Ca s'ecroule");
             //CA SECROUUUUUUULLLLLLLLLLLLLLLLLLLLLLEEEEEEEEEEEEEEEEEEEEE
