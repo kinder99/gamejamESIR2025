@@ -3,13 +3,17 @@ using UnityEngine;
 public class Gauge : MonoBehaviour
 {
 
-    public float Size = 0.5f;
+    public float Size = 0.5f ;
     public GameObject child;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
 
+    }
+
+    void SetSize(float size){
+        Size = size;
     }
 
     // Update is called once per frame
