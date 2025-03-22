@@ -55,9 +55,8 @@ public class Movement : MonoBehaviour
             GameObject[] irons = GameObject.FindGameObjectsWithTag("iron");
             foreach (GameObject iron in irons)
             {
-                if (iron.transform.position == hitPosition)
-                {
-                    Debug.Log("Fer détruit");
+                if (iron.transform.position == hitPosition){
+                    //Debug.Log("Fer détruit");
                     Destroy(iron);
                     // AJOUTER UN AU COMPTEUR DE FER !!!!!!!!!
                 }
@@ -66,9 +65,8 @@ public class Movement : MonoBehaviour
             GameObject[] dirts = GameObject.FindGameObjectsWithTag("dirt");
             foreach (GameObject dirt in dirts)
             {
-                if (dirt.transform.position == hitPosition)
-                {
-                    Debug.Log("Fer détruit");
+                if (dirt.transform.position == hitPosition){
+                    //Debug.Log("Fer détruit");
                     Destroy(dirt);
                 }
             }
@@ -76,6 +74,12 @@ public class Movement : MonoBehaviour
             animator.SetBool("Mining", true);
             StartCoroutine(waiter());
 
+        }
+
+        //Escape the mines
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            Menu_Manager.Change_scene("Games");
         }
     }
     IEnumerator waiter()
