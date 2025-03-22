@@ -15,7 +15,7 @@ public class Order : MonoBehaviour
     void Start()
     {
         gameObject.GetComponent<SpriteRenderer>().sprite = wantedItem.GetComponent<SpriteRenderer>().sprite;
-        gameObject.GetComponent<SpriteRenderer>().transform.localScale *= 2;
+        gameObject.GetComponent<SpriteRenderer>().transform.localScale *= 3;
     }
 
     // Update is called once per frame

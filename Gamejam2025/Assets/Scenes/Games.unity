@@ -1204,7 +1204,24 @@ MonoBehaviour:
   m_objects:
   - {fileID: 8846273553119877201, guid: 75d22983acbd63d46969750567ee369c, type: 3}
   - {fileID: 685363844149721785, guid: 4820993ff677ab34593eb224d4ced671, type: 3}
-  candle: {fileID: 144034192}
+  - {fileID: 685363844149721785, guid: 966a15622e60747ad93e37bae1e969e6, type: 3}
+  - {fileID: 685363844149721785, guid: 4a4f9c6f87af2463fbce1c5048a28fd9, type: 3}
+  - {fileID: 685363844149721785, guid: bf416a7681da84b2d942c3aec0b8eebe, type: 3}
+  - {fileID: 685363844149721785, guid: 2371ee3ea280146b4bd9902c8ea287d5, type: 3}
+  - {fileID: 685363844149721785, guid: 9d4bf2f85c3594f52afe6bce98a3300c, type: 3}
+  - {fileID: 685363844149721785, guid: fe3dc07bcd1054fb1bbc0d2087b4584a, type: 3}
+  m_iron: []
+  m_wood: []
+  pickaxe: {fileID: 8846273553119877201, guid: 75d22983acbd63d46969750567ee369c, type: 3}
+  shovel: {fileID: 685363844149721785, guid: 4820993ff677ab34593eb224d4ced671, type: 3}
+  sword: {fileID: 685363844149721785, guid: 966a15622e60747ad93e37bae1e969e6, type: 3}
+  smallFurnace: {fileID: 685363844149721785, guid: 4a4f9c6f87af2463fbce1c5048a28fd9, type: 3}
+  collier: {fileID: 685363844149721785, guid: bf416a7681da84b2d942c3aec0b8eebe, type: 3}
+  miTable: {fileID: 685363844149721785, guid: 2371ee3ea280146b4bd9902c8ea287d5, type: 3}
+  foreuse: {fileID: 685363844149721785, guid: 9d4bf2f85c3594f52afe6bce98a3300c, type: 3}
+  lamp: {fileID: 685363844149721785, guid: fe3dc07bcd1054fb1bbc0d2087b4584a, type: 3}
+  armure: {fileID: 0}
+  anneau: {fileID: 0}
   timer: 1000
   loseState: 0
   keyLogger: []

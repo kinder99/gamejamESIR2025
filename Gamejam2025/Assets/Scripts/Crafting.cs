@@ -14,7 +14,8 @@ using UnityEngine.UI;
 using TMPro;
 public class Crafting : MonoBehaviour
 {
-    public List<GameObject> m_orders;
+    public List<Order> m_orders;
+    public List<GameObject> m_objects;
     public List<GameObject> m_iron;
     public List<GameObject> m_wood;
     public GameObject pickaxe;
@@ -53,7 +54,7 @@ public class Crafting : MonoBehaviour
     void Start()
     {
         keyLogger = new List<string>();
-        order = Resources.Load("Prefabs/order");
+        order = Resources.Load("Prefabs/Order");
         Debug.Log(order);
 
         recipes = new Dictionary<string, Recipe> {
@@ -223,7 +224,7 @@ public class Crafting : MonoBehaviour
 
     public Order Create(GameObject obj)
     {
-        GameObject newObj = Instantiate(order, new Vector3(833, 346 + (m_orders.Count * 5), 0), transform.rotation) as GameObject;
+        GameObject newObj = Instantiate(order, new Vector3(833, 346 + (m_orders.Count * 5), 0), Quaternion.Euler(0,0,UnityEngine.Random.Range(-10f,10f))) as GameObject;
         Order newOrder = newObj.GetComponent<Order>();
         newOrder.setItem(obj);
         return newOrder;

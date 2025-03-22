@@ -7,6 +7,14 @@ TagManager:
   - pickaxe
   - shovel
   - candle
+  - sword
+  - smallFurnace
+  - collier
+  - miTable
+  - foreuse
+  - lamp
+  - armure
+  - anneau
   layers:
   - Default
   - TransparentFX
