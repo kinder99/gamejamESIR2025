@@ -143,7 +143,7 @@ public class Crafting : MonoBehaviour
         scoreText.text = score.ToString();
         if (cooldown <= 0f && m_orders.Count <= 5)
         {
-            cooldown = 5f;
+            cooldown = 2.5f;
             int item = UnityEngine.Random.Range(0, m_objects.Count);
             Order order = Create(m_objects[item]);
             var renderer = order.GetComponent<SpriteRenderer>();
@@ -180,7 +180,8 @@ public class Crafting : MonoBehaviour
             // Debug.Log("i pressed " + Input.inputString);
             keyLogger.Add(Input.inputString); //check if stack is overridden
         }
-        if (loseState) { Menu_Manager.Change_scene("Lose_Screen"); }
+        if(timer <= 0f){loseState = true;}
+        if(loseState) { Menu_Manager.Change_scene("Lose_Screen"); }
     }
 
     public string Craft()
@@ -224,7 +225,7 @@ public class Crafting : MonoBehaviour
 
     public Order Create(GameObject obj)
     {
-        GameObject newObj = Instantiate(order, new Vector3(833, 346 + (m_orders.Count * 5), 0), Quaternion.Euler(0,0,UnityEngine.Random.Range(-10f,10f))) as GameObject;
+        GameObject newObj = Instantiate(order, new Vector3(832, 344 + (m_orders.Count * 5), 0), Quaternion.Euler(0,0,UnityEngine.Random.Range(-10f,10f))) as GameObject;
         Order newOrder = newObj.GetComponent<Order>();
         newOrder.setItem(obj);
         return newOrder;
