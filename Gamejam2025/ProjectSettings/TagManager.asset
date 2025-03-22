@@ -24,6 +24,7 @@ TagManager:
   - mithril_ingot
   - gold_ingot
   - terre
+  - bluestone
   layers:
   - Default
   - TransparentFX
