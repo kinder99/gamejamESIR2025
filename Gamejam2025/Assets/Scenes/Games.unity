@@ -266,6 +266,9 @@ GameObject:
   m_Component:
   - component: {fileID: 144034194}
   - component: {fileID: 144034193}
+  - component: {fileID: 144034196}
+  - component: {fileID: 144034195}
+  - component: {fileID: 144034197}
   m_Layer: 0
   m_Name: candle
   m_TagString: Untagged
@@ -322,7 +325,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.16, y: 0.42}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -337,12 +340,85 @@ Transform:
   m_GameObject: {fileID: 144034192}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.297, y: 0.155, z: 0}
-  m_LocalScale: {x: 0.25, y: 1, z: 10}
+  m_LocalPosition: {x: 0.025880437, y: 0.12850037, z: 0}
+  m_LocalScale: {x: 0.2500409, y: 0.7857379, z: 10}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1959975223}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &144034195
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 144034192}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 0a6953e2b5dd850439771604129b4564, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!111 &144034196
+Animation:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 144034192}
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Animation: {fileID: 0}
+  m_Animations:
+  - {fileID: 7400000, guid: 04597f2e13338da4299e67d21867d09b, type: 2}
+  - {fileID: 7400000, guid: b9f1ae26eb6024641855c6f393de02e0, type: 2}
+  - {fileID: 7400000, guid: c1050a9a2a102ae4293fba4a0d62d74f, type: 2}
+  - {fileID: 7400000, guid: 543d8316437b5584bb71835fbc625cca, type: 2}
+  - {fileID: 7400000, guid: 9b9404dbadfbace47a56e480445f05dd, type: 2}
+  - {fileID: 7400000, guid: 97f3553c70f971c45a60dc608b3ae952, type: 2}
+  - {fileID: 7400000, guid: 8630fb202ec37754fb54f6f44757300a, type: 2}
+  m_WrapMode: 0
+  m_PlayAutomatically: 1
+  m_AnimatePhysics: 0
+  m_UpdateMode: 0
+  m_CullingType: 0
+--- !u!114 &144034197
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 144034192}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d600719fa838534bb48ff3520e1c97f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animator: {fileID: 144034195}
+  m_orders: []
+  m_objects: []
+  candle: {fileID: 0}
+  timer: 10
+  loseState: 0
+  keyLogger: []
+  keys:
+  - z
+  - q
+  - s
+  - d
+  cooldown: 0.05
+  score: 0
+  scoreText: {fileID: 0}
+  multiplier: 1
 --- !u!1 &161163479
 GameObject:
   m_ObjectHideFlags: 0
@@ -472,7 +548,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -37.700012, y: -33.199997}
+  m_AnchoredPosition: {x: -37.69995, y: -33.200012}
   m_SizeDelta: {x: 59.509827, y: 52.928802}
   m_Pivot: {x: 0.4999988, y: 0.50000054}
 --- !u!1 &398512778
@@ -1512,6 +1588,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d600719fa838534bb48ff3520e1c97f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  animator: {fileID: 144034195}
   m_orders: []
   m_objects:
   - {fileID: 8846273553119877201, guid: 75d22983acbd63d46969750567ee369c, type: 3}
@@ -1718,7 +1795,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 144034194}
-  - {fileID: 829870866}
   m_Father: {fileID: 1745575102}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2000949110

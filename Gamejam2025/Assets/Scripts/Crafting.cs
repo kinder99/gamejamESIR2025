@@ -12,8 +12,10 @@ using Unity.VisualScripting;
 using TreeEditor;
 using UnityEngine.UI;
 using TMPro;
+using JetBrains.Annotations;
 public class Crafting : MonoBehaviour
 {
+    public Animator animator;
     public List<Order> m_orders;
     public List<GameObject> m_objects;
     public List<GameObject> m_iron;
@@ -138,7 +140,8 @@ public class Crafting : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        timer -= Time.deltaTime;
+        timer -=  Time.deltaTime;
+        animator.SetInteger("Timer",(int)timer);
         cooldown -= Time.deltaTime;
         scoreText.text = score.ToString();
         if (cooldown <= 0f && m_orders.Count <= 5)
