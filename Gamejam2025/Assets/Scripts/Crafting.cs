@@ -9,6 +9,7 @@ using Mono.Cecil.Cil;
 using UnityEditor.PackageManager.Requests;
 using Unity.Mathematics;
 using Unity.VisualScripting;
+using TreeEditor;
 public class Crafting : MonoBehaviour
 {
     public List<Order> m_orders;
@@ -57,17 +58,28 @@ public class Crafting : MonoBehaviour
     {
         timer -= Time.deltaTime;
         cooldown -= Time.deltaTime;
-        if(cooldown <= 0f){
-            int item =  UnityEngine.Random.Range(0,m_objects.Count);
-            Order order = Create(m_objects[0]);
-            m_orders.Add(order);
+        if(cooldown <= 0f && m_orders.Count <= 6){
             cooldown = 5f;
+            int item =  UnityEngine.Random.Range(0,m_objects.Count);
+            Order order = Create(m_objects[item]);
+            m_orders.Add(order);
         }
 
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            Craft();
+            String name = Craft();
             keyLogger.Clear();
+            for(int i = 0; i<m_orders.Count; i++){
+                if(m_orders[i].wantedItem.name == name){
+                    for(int j = i+1; j<m_orders.Count;j++){
+                        m_orders[j].transform.position.Set(m_orders[j-1].transform.position.x, m_orders[j-1].transform.position.y, m_orders[j-1].transform.position.z);
+                    }
+                    m_orders[i].checkOrderClear(name);
+                    m_orders.Remove(m_orders[i]);
+                    break;
+                }
+            }
+
         }
         else if (Input.anyKey && keys.Contains(Input.inputString))
         {
@@ -78,17 +90,11 @@ public class Crafting : MonoBehaviour
             // Debug.Log("i pressed " + Input.inputString);
             keyLogger.Add(Input.inputString); //check if stack is overridden
         }
-        if(m_orders.Count != 0){
-            foreach (var item in m_orders)
-            {
-                item.checkOrderClear();
-            }
-        }
 
         if(loseState){Menu_Manager.Change_scene("Lose_Screen");}
     }
 
-    public void Craft()
+    public String Craft()
     {
         String recipe = String.Join("", keyLogger);
         if (recipes.Keys.Contains(recipe))
@@ -99,9 +105,10 @@ public class Crafting : MonoBehaviour
                 Instantiate(selectedRecipe.item);
                 ConsumeResourcesFor(selectedRecipe);
             }
+            return selectedRecipe.item.name;
             // remove items
-            Debug.Log("here");
         }
+        return "";
     }
 
     public bool HasEnoughResourcesFor(Recipe r) {
@@ -121,7 +128,7 @@ public class Crafting : MonoBehaviour
     }
 
     public Order Create(GameObject obj){
-        GameObject newObj = Instantiate(order) as GameObject;
+        GameObject newObj = Instantiate(order, new Vector3(833,346 + (m_orders.Count * 5),0), transform.rotation) as GameObject;
         Order newOrder = newObj.GetComponent<Order>();
         newOrder.setItem(obj);
         return newOrder;

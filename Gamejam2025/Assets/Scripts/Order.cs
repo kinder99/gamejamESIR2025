@@ -1,3 +1,4 @@
+using System;
 using System.Data;
 using UnityEngine;
 
@@ -20,10 +21,10 @@ public class Order : MonoBehaviour
         
     }
 
-    public void checkOrderClear(){
+    public void checkOrderClear(String name){
         Debug.Log("order exists");
-        if(GameObject.FindGameObjectWithTag("pickaxe")){
-            Destroy(GameObject.FindGameObjectWithTag("pickaxe"));
+        if(GameObject.FindGameObjectWithTag(name)){
+            Destroy(GameObject.FindGameObjectWithTag(name));
             Debug.Log("order cleared");
             Destroy(gameObject);
         }
