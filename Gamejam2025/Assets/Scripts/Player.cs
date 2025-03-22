@@ -13,13 +13,10 @@ public class Movement : MonoBehaviour
 
 
     public Vector3 velocity;
-
     private Vector3 reference = Vector3.zero;
     public Vector3 facing;
-
     public Animator animator;
     public SpriteRenderer spriteRenderer;
-
     public GameObject rockManager;
     public GameObject gnome_beta_4_11;
 

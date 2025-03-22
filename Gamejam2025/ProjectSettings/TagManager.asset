@@ -17,6 +17,13 @@ TagManager:
   - anneau
   - dirt
   - iron
+  - buche
+  - charbon
+  - diamant
+  - iron_ingot
+  - mithril_ingot
+  - gold_ingot
+  - terre
   layers:
   - Default
   - TransparentFX
