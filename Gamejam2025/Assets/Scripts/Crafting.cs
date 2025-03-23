@@ -32,7 +32,7 @@ public class Crafting : MonoBehaviour
     public GameObject lamp;
     public GameObject armure;
     public GameObject anneau;
-    public float timer = 10f;
+    public float timer = 30f;
     public bool loseState = false;
     public List<String> keyLogger;
     public String[] keys = {"a","z","e","r","t","y","u","i"}; //zzz
