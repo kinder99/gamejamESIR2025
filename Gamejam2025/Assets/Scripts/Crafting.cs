@@ -309,12 +309,12 @@ public class Crafting : MonoBehaviour
 
     void OnDisable()
     {
-      PlayerPrefs.SetFloat("timer",timer);
+        PlayerPrefs.SetFloat("timer",timer);
     }
 
     void OnEnable()
     {
-      PlayerPrefs.GetFloat("timer");  
+        PlayerPrefs.GetFloat("timer");
     }
 
 }
