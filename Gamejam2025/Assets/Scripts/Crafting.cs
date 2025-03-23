@@ -6,8 +6,6 @@ using Unity.VisualScripting;
 using TMPro;
 public class Crafting : MonoBehaviour
 {
-
-
     public Animator animator;
     public List<Order> m_orders;
     public List<GameObject> m_objects;
@@ -152,7 +150,7 @@ public class Crafting : MonoBehaviour
         }
         
         animator.SetInteger("Timer",(int)timer);
-        cooldown -= Time.deltaTime;
+        //cooldown -= Time.deltaTime;
         scoreText.text = score.ToString();
         if (cooldown <= 0f && m_orders.Count < 6)
         {
@@ -187,7 +185,15 @@ public class Crafting : MonoBehaviour
                     break;
                 }
             }
-            timer += 5f;
+            if(Time.realtimeSinceStartup > 120){
+                timer += 1f;
+            }
+            else if(Time.realtimeSinceStartup > 60){
+                timer += 3f;
+            }
+            else{
+                timer += 5f;
+            }
         }
         else if (Input.anyKey && keys.Contains(Input.inputString))
         {

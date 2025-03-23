@@ -2,12 +2,10 @@ using System;
 using UnityEngine;
 using System.Collections;
 using UnityEngine.SocialPlatforms.Impl;
-using UnityEngine.SocialPlatforms.Impl;
 
 public class Movement : MonoBehaviour
 {
     public float moveSpeed = 4f;
-
     public float timer;
     private bool loseState;
     public Vector3 velocity;
@@ -17,7 +15,6 @@ public class Movement : MonoBehaviour
     public SpriteRenderer spriteRenderer;
     public GameObject rockManager;
     public GameObject gnome_beta_4_11;
-
     void OnEnable()
     {
         timer = PlayerPrefs.GetFloat("timer");
