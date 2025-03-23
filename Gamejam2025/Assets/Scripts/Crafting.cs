@@ -1,26 +1,25 @@
 using System;
 using System.Linq;
 using System.Collections.Generic;
-using System.Security.Cryptography;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using System.Xml.Linq;
-using Mono.Cecil.Cil;
-using UnityEditor.PackageManager.Requests;
-using Unity.Mathematics;
 using Unity.VisualScripting;
-using TreeEditor;
-using UnityEngine.UI;
 using TMPro;
-using JetBrains.Annotations;
-using UnityEngine.Rendering;
 public class Crafting : MonoBehaviour
 {
     public Animator animator;
     public List<Order> m_orders;
     public List<GameObject> m_objects;
+    public List<GameObject> curObjects;
     public List<GameObject> m_iron;
     public List<GameObject> m_wood;
+    public GameObject iron;
+    public GameObject wood;
+    public GameObject dirt;
+    public GameObject diamond;
+    public GameObject gold;
+    public GameObject coal;
+    public GameObject mithril;
+    public GameObject bluestone;
     public GameObject pickaxe;
     public GameObject shovel;
     public GameObject sword;
@@ -31,12 +30,12 @@ public class Crafting : MonoBehaviour
     public GameObject lamp;
     public GameObject armure;
     public GameObject anneau;
-    public float timer = 10f;
+    public float timer = 30f;
     public bool loseState = false;
     public List<String> keyLogger;
-    public String[] keys = { "z", "q", "s", "d" }; //zzz
+    public String[] keys = {"a","z","e","r","t","y","u","i"}; //zzz
     public Dictionary<String, Recipe> recipes;
-    public Dictionary<String, int> resources = new(){
+    public static Dictionary<String, int> resources = new(){
         {"iron",10},
         {"wood",10},
         {"dirt",10},
@@ -48,49 +47,53 @@ public class Crafting : MonoBehaviour
     };
     public float cooldown = 0.05f;
     public static UnityEngine.Object order;
-    public int score = 0;
+    public static int score = 0;
+    public int boredomScore = 10;
+    public GameObject boredomGauge;
     public TextMeshProUGUI scoreText;
     public int multiplier = 1;
+    public int phaseNumber = 1;
+    public float realTime = 0.0f;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        PlayerPrefs.DeleteAll();
         keyLogger = new List<string>();
         order = Resources.Load("Prefabs/Order");
         Debug.Log(order);
-
         recipes = new Dictionary<string, Recipe> {
     {
-        "zzz", ScriptableObject.CreateInstance<Recipe>().Init(pickaxe, new Dictionary<string, int>
+        "az", ScriptableObject.CreateInstance<Recipe>().Init(pickaxe,2, new Dictionary<string, int>
         {
             { "iron", 1 },
             { "wood", 1 }
         })
     },
     {
-        "zzq", ScriptableObject.CreateInstance<Recipe>().Init(shovel, new Dictionary<string, int>
+        "za", ScriptableObject.CreateInstance<Recipe>().Init(shovel,2, new Dictionary<string, int>
         {
             { "iron", 1 },
             { "wood", 1 }
         })
     },
     {
-        "zzs", ScriptableObject.CreateInstance<Recipe>().Init(sword, new Dictionary<string, int>
+        "aaz", ScriptableObject.CreateInstance<Recipe>().Init(sword,1, new Dictionary<string, int>
         {
             { "iron", 2 },
             { "wood", 1 }
         })
     },
     {
-        "zzd", ScriptableObject.CreateInstance<Recipe>().Init(smallFurnace, new Dictionary<string, int>
+        "eey", ScriptableObject.CreateInstance<Recipe>().Init(smallFurnace,1, new Dictionary<string, int>
         {
             { "dirt", 2 },
             { "coal", 1 }
         })
     },
     {
-        "zqz", ScriptableObject.CreateInstance<Recipe>().Init(collier, new Dictionary<string, int>
+        "rtu", ScriptableObject.CreateInstance<Recipe>().Init(collier,-2, new Dictionary<string, int>
         {
             { "diamond", 1 },
             { "gold", 1 },
@@ -98,14 +101,14 @@ public class Crafting : MonoBehaviour
         })
     },
     {
-        "zqq", ScriptableObject.CreateInstance<Recipe>().Init(miTable, new Dictionary<string, int>
+        "zzy", ScriptableObject.CreateInstance<Recipe>().Init(miTable,-3, new Dictionary<string, int>
         {
             { "wood", 2 },
             { "coal", 1 }
         })
     },
     {
-        "zqs", ScriptableObject.CreateInstance<Recipe>().Init(foreuse, new Dictionary<string, int>
+        "ari", ScriptableObject.CreateInstance<Recipe>().Init(foreuse,-2, new Dictionary<string, int>
         {
             { "iron", 1 },
             { "diamond", 1 },
@@ -113,7 +116,7 @@ public class Crafting : MonoBehaviour
         })
     },
     {
-        "zqd", ScriptableObject.CreateInstance<Recipe>().Init(lamp, new Dictionary<string, int>
+        "ayi", ScriptableObject.CreateInstance<Recipe>().Init(lamp,-1, new Dictionary<string, int>
         {
             { "iron", 1 },
             { "coal", 1 },
@@ -121,7 +124,7 @@ public class Crafting : MonoBehaviour
         })
     },
     {
-        "zsz", ScriptableObject.CreateInstance<Recipe>().Init(armure, new Dictionary<string, int>
+        "atu", ScriptableObject.CreateInstance<Recipe>().Init(armure,3, new Dictionary<string, int>
         {
             { "iron", 1 },
             { "gold", 1 },
@@ -129,7 +132,7 @@ public class Crafting : MonoBehaviour
         })
     },
     {
-        "zsq", ScriptableObject.CreateInstance<Recipe>().Init(anneau, new Dictionary<string, int>
+        "rtt", ScriptableObject.CreateInstance<Recipe>().Init(anneau,-1, new Dictionary<string, int>
         {
             { "diamond", 1 },
             { "gold", 2 },
@@ -147,8 +150,9 @@ public class Crafting : MonoBehaviour
         }
         
         animator.SetInteger("Timer",(int)timer);
-        //scoreText.text = score.ToString();
-        if (cooldown <= 0f && m_orders.Count <= 5)
+        //cooldown -= Time.deltaTime;
+        scoreText.text = score.ToString();
+        if (cooldown <= 0f && m_orders.Count < 6)
         {
             cooldown = 2.5f;
             int item = UnityEngine.Random.Range(0, m_objects.Count);
@@ -162,6 +166,11 @@ public class Crafting : MonoBehaviour
         {
             string name = Craft();
             keyLogger.Clear();
+            foreach (var item in curObjects)
+            {
+                Destroy(item);
+            }
+            curObjects.Clear();
             for (int i = 0; i < m_orders.Count; i++)
             {
                 if (m_orders[i].wantedItem.name == name)
@@ -172,14 +181,66 @@ public class Crafting : MonoBehaviour
                     }
                     m_orders[i].checkOrderClear(name);
                     m_orders.RemoveAt(i);
+                    score += 10 * multiplier * ((boredomScore - 10) * (boredomScore - 10) / 10 + 10);
                     break;
                 }
             }
-            score += 10 * multiplier;
-            timer += 5f;
+            if(Time.realtimeSinceStartup > 120){
+                timer += 1f;
+            }
+            else if(Time.realtimeSinceStartup > 60){
+                timer += 3f;
+            }
+            else{
+                timer += 5f;
+            }
         }
         else if (Input.anyKey && keys.Contains(Input.inputString))
         {
+            switch(Input.inputString){
+                case "a":
+                if(resources.GetValueOrDefault("iron") > 0){
+                    curObjects.Add(Instantiate(iron, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                }
+                break;
+                case "z":
+                if(resources.GetValueOrDefault("wood") > 0){
+                    curObjects.Add(Instantiate(wood, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                }
+                break;
+                case "e":
+                if(resources.GetValueOrDefault("dirt") > 0){
+                    curObjects.Add(Instantiate(dirt, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                }
+                break;
+                case "r":
+                if(resources.GetValueOrDefault("diamond") > 0){
+                    curObjects.Add(Instantiate(diamond, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                }
+                break;
+                case "t":
+                if(resources.GetValueOrDefault("gold") > 0){
+                    curObjects.Add(Instantiate(gold, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                }
+                break;
+                case "y":
+                if(resources.GetValueOrDefault("coal") > 0){
+                    curObjects.Add(Instantiate(coal, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                }
+                break;
+                case "u":
+                if(resources.GetValueOrDefault("mithril") > 0){
+                    curObjects.Add(Instantiate(mithril, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                }
+                break;
+                case "i":
+                if(resources.GetValueOrDefault("bluestone") > 0){
+                    curObjects.Add(Instantiate(bluestone, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                }
+                break;
+            }
+                
+
             if (keyLogger.Count() == 3)
             {
                 keyLogger.Remove(keyLogger.First());
@@ -188,7 +249,10 @@ public class Crafting : MonoBehaviour
             keyLogger.Add(Input.inputString); //check if stack is overridden
         }
         if(timer <= 0f){loseState = true;}
-        if(loseState) { Menu_Manager.Change_scene("Lose_Screen"); }
+        if(loseState) {
+            // score = 0;
+            Menu_Manager.Change_scene("Lose_Screen");
+        }
     }
 
     public string Craft()
@@ -199,11 +263,17 @@ public class Crafting : MonoBehaviour
             var selectedRecipe = recipes.GetValueOrDefault(recipe);
             if (HasEnoughResourcesFor(selectedRecipe))
             {
-                Debug.Log("craft");
-                Instantiate(selectedRecipe.item);
+                // Debug.Log("craft");
+                curObjects.Add(Instantiate(selectedRecipe.item));
                 ConsumeResourcesFor(selectedRecipe);
+                boredomScore -= selectedRecipe.boredomValue;
+                boredomScore = Math.Max(0,boredomScore);
+                boredomScore = Math.Min(20,boredomScore);
+                Gauge o = boredomGauge.GetComponent<Gauge>();
+                o.Size = boredomScore / 20.0f;
+                Debug.Log(o.Size);
+                return selectedRecipe.item.name;
             }
-            return selectedRecipe.item.name;
             // remove items
         }
         return "";
@@ -236,6 +306,16 @@ public class Crafting : MonoBehaviour
         Order newOrder = newObj.GetComponent<Order>();
         newOrder.setItem(obj);
         return newOrder;
+    }
+
+    void OnDisable()
+    {
+        PlayerPrefs.SetFloat("timer",timer);
+    }
+
+    void OnEnable()
+    {
+        PlayerPrefs.GetFloat("timer");
     }
 
 }

@@ -1,32 +1,40 @@
 using System;
-using System.Collections.Generic;
-using TreeEditor;
-using Unity.VisualScripting;
-using UnityEditor;
 using UnityEngine;
-using UnityEngine.UIElements;
 using System.Collections;
+using UnityEngine.SocialPlatforms.Impl;
 
 public class Movement : MonoBehaviour
 {
     public float moveSpeed = 4f;
-
-
+    public float timer;
+    private bool loseState;
     public Vector3 velocity;
-
     private Vector3 reference = Vector3.zero;
     public Vector3 facing;
-
     public Animator animator;
     public SpriteRenderer spriteRenderer;
-
     public GameObject rockManager;
     public GameObject gnome_beta_4_11;
+    void OnEnable()
+    {
+        timer = PlayerPrefs.GetFloat("timer");
+    }
 
-    private Boolean moleImmunity = false;
-
+    public bool moleImmunity;
     private void Update()
     {
+        timer -= Time.deltaTime;
+        Debug.Log(timer);
+        if(timer <= 0f){loseState = true;}
+        if(loseState) {
+            Menu_Manager.Change_scene("Lose_Screen");
+        }
+        timer -= Time.deltaTime;
+        Debug.Log(timer);
+        if(timer <= 0f){loseState = true;}
+        if(loseState) {
+            Menu_Manager.Change_scene("Lose_Screen");
+        }
         // Récupérer les inputs
         float horizontal = Input.GetAxisRaw("Horizontal");
         float vertical = Input.GetAxisRaw("Vertical");
@@ -65,6 +73,12 @@ public class Movement : MonoBehaviour
                     iron.GetComponent<BreakableBlock>().destroy();
                     Destroy(iron);
                     // AJOUTER UN AU COMPTEUR DE FER !!!!!!!!!
+                    Crafting.resources["iron"] += 1;
+                    Debug.Log("Iron : " + Crafting.resources["iron"]);
+
+                    Crafting.resources["iron"] += 1;
+                    Debug.Log("Iron : " + Crafting.resources["iron"]);
+
                 }
             }
 
@@ -137,7 +151,6 @@ public class Movement : MonoBehaviour
                     // AJOUTER UN AU COMPTEUR DE BOIS !!!!!!!!!
                 }
             }
-
             
             animator.SetBool("Mining", true);
             StartCoroutine(waiter());
@@ -180,5 +193,14 @@ public class Movement : MonoBehaviour
         yield return new WaitForSeconds(0.4f);
         Destroy(mole);
         moleImmunity = false;
+    }
+
+    void OnApplicationQuit()
+    {
+        PlayerPrefs.DeleteAll();
+    }
+    void OnDisable()
+    {
+      PlayerPrefs.SetFloat("timer",timer);
     }
 }
