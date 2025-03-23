@@ -1,12 +1,14 @@
 using System;
 using UnityEngine;
 using System.Collections;
+using UnityEngine.SocialPlatforms.Impl;
 
 public class Movement : MonoBehaviour
 {
     public float moveSpeed = 4f;
 
-
+    public float timer;
+    private bool loseState;
     public Vector3 velocity;
     private Vector3 reference = Vector3.zero;
     public Vector3 facing;
@@ -15,10 +17,19 @@ public class Movement : MonoBehaviour
     public GameObject rockManager;
     public GameObject gnome_beta_4_11;
 
-    private Boolean moleImmunity = false;
+    void OnEnable()
+    {
+        timer = PlayerPrefs.GetFloat("timer");
+    }
 
     private void Update()
     {
+        timer -= Time.deltaTime;
+        Debug.Log(timer);
+        if(timer <= 0f){loseState = true;}
+        if(loseState) {
+            Menu_Manager.Change_scene("Lose_Screen");
+        }
         // Récupérer les inputs
         float horizontal = Input.GetAxisRaw("Horizontal");
         float vertical = Input.GetAxisRaw("Vertical");
@@ -122,10 +133,12 @@ public class Movement : MonoBehaviour
         animator.SetBool("Mining", false);
     }
 
-    IEnumerator waiterbis(GameObject mole)
+    void OnApplicationQuit()
     {
-        yield return new WaitForSeconds(0.4f);
-        Destroy(mole);
-        moleImmunity = false;
+        PlayerPrefs.DeleteAll();
+    }
+    void OnDisable()
+    {
+      PlayerPrefs.SetFloat("timer",timer);
     }
 }

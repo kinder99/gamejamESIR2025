@@ -49,20 +49,22 @@ public class Crafting : MonoBehaviour
     };
     public float cooldown = 0.05f;
     public static UnityEngine.Object order;
-    public int score = 0;
+    public static int score = 0;
     public int boredomScore = 10;
     public GameObject boredomGauge;
     public TextMeshProUGUI scoreText;
     public int multiplier = 1;
+    public int phaseNumber = 1;
+    public float realTime = 0.0f;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        PlayerPrefs.DeleteAll();
         keyLogger = new List<string>();
         order = Resources.Load("Prefabs/Order");
         Debug.Log(order);
-
         recipes = new Dictionary<string, Recipe> {
     {
         "az", ScriptableObject.CreateInstance<Recipe>().Init(pickaxe,2, new Dictionary<string, int>
@@ -152,7 +154,7 @@ public class Crafting : MonoBehaviour
         animator.SetInteger("Timer",(int)timer);
         cooldown -= Time.deltaTime;
         scoreText.text = score.ToString();
-        if (cooldown <= 0f && m_orders.Count <= 5)
+        if (cooldown <= 0f && m_orders.Count < 6)
         {
             cooldown = 2.5f;
             int item = UnityEngine.Random.Range(0, m_objects.Count);
@@ -170,6 +172,7 @@ public class Crafting : MonoBehaviour
             {
                 Destroy(item);
             }
+            curObjects.Clear();
             for (int i = 0; i < m_orders.Count; i++)
             {
                 if (m_orders[i].wantedItem.name == name)
@@ -190,28 +193,44 @@ public class Crafting : MonoBehaviour
         {
             switch(Input.inputString){
                 case "a":
-                curObjects.Add(Instantiate(iron, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                if(resources.GetValueOrDefault("iron") > 0){
+                    curObjects.Add(Instantiate(iron, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                }
                 break;
                 case "z":
-                curObjects.Add(Instantiate(wood, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                if(resources.GetValueOrDefault("wood") > 0){
+                    curObjects.Add(Instantiate(wood, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                }
                 break;
                 case "e":
-                curObjects.Add(Instantiate(dirt, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                if(resources.GetValueOrDefault("dirt") > 0){
+                    curObjects.Add(Instantiate(dirt, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                }
                 break;
                 case "r":
-                curObjects.Add(Instantiate(diamond, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                if(resources.GetValueOrDefault("diamond") > 0){
+                    curObjects.Add(Instantiate(diamond, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                }
                 break;
                 case "t":
-                curObjects.Add(Instantiate(gold, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                if(resources.GetValueOrDefault("gold") > 0){
+                    curObjects.Add(Instantiate(gold, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                }
                 break;
                 case "y":
-                curObjects.Add(Instantiate(coal, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                if(resources.GetValueOrDefault("coal") > 0){
+                    curObjects.Add(Instantiate(coal, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                }
                 break;
                 case "u":
-                curObjects.Add(Instantiate(mithril, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                if(resources.GetValueOrDefault("mithril") > 0){
+                    curObjects.Add(Instantiate(mithril, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                }
                 break;
                 case "i":
-                curObjects.Add(Instantiate(bluestone, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                if(resources.GetValueOrDefault("bluestone") > 0){
+                    curObjects.Add(Instantiate(bluestone, new Vector3(850 + UnityEngine.Random.Range(-11,11),360+ UnityEngine.Random.Range(-11,11),0), gameObject.transform.rotation));
+                }
                 break;
             }
                 
@@ -224,7 +243,10 @@ public class Crafting : MonoBehaviour
             keyLogger.Add(Input.inputString); //check if stack is overridden
         }
         if(timer <= 0f){loseState = true;}
-        if(loseState) { Menu_Manager.Change_scene("Lose_Screen"); }
+        if(loseState) {
+            // score = 0;
+            Menu_Manager.Change_scene("Lose_Screen");
+        }
     }
 
     public string Craft()
@@ -235,7 +257,7 @@ public class Crafting : MonoBehaviour
             var selectedRecipe = recipes.GetValueOrDefault(recipe);
             if (HasEnoughResourcesFor(selectedRecipe))
             {
-                Debug.Log("craft");
+                // Debug.Log("craft");
                 curObjects.Add(Instantiate(selectedRecipe.item));
                 ConsumeResourcesFor(selectedRecipe);
                 boredomScore -= selectedRecipe.boredomValue;
@@ -278,6 +300,16 @@ public class Crafting : MonoBehaviour
         Order newOrder = newObj.GetComponent<Order>();
         newOrder.setItem(obj);
         return newOrder;
+    }
+
+    void OnDisable()
+    {
+      PlayerPrefs.SetFloat("timer",timer);
+    }
+
+    void OnEnable()
+    {
+      PlayerPrefs.GetFloat("timer");  
     }
 
 }
