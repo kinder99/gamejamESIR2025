@@ -1,0 +1,311 @@
+fileFormatVersion: 2
+guid: 101bd186955f4c048951eeab56d3586b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5480001241313544449
+    second: recettes_0
+  - first:
+      213: -2694455236475021728
+    second: recettes_1
+  - first:
+      213: -3868194606754696558
+    second: recettes_2
+  - first:
+      213: 587299707912172344
+    second: recettes_3
+  - first:
+      213: -7738244380387449149
+    second: recettes_4
+  - first:
+      213: -7331120697715035146
+    second: recettes_5
+  - first:
+      213: -6487638967455164847
+    second: recettes_6
+  - first:
+      213: 2709966661537399593
+    second: recettes_7
+  - first:
+      213: -7539320697533326792
+    second: recettes_8
+  - first:
+      213: 2283484147929763396
+    second: recettes_9
+  - first:
+      213: -4274157903423933943
+    second: recettes_10
+  - first:
+      213: -5801873138576559495
+    second: recettes_11
+  - first:
+      213: -4664029477280301852
+    second: recettes_12
+  - first:
+      213: -3109618983906469682
+    second: recettes_13
+  - first:
+      213: 8703475413513973500
+    second: recettes_14
+  - first:
+      213: -5479426017600882308
+    second: recettes_15
+  - first:
+      213: -4496274086910577678
+    second: recettes_16
+  - first:
+      213: -2887080740398601035
+    second: recettes_17
+  - first:
+      213: -7813576070335668912
+    second: recettes_18
+  - first:
+      213: -6825339217860693770
+    second: recettes_19
+  - first:
+      213: -8150013470126704470
+    second: recettes_20
+  - first:
+      213: -7240758081662357493
+    second: recettes_21
+  - first:
+      213: 4073079493266329180
+    second: recettes_22
+  - first:
+      213: 2169092289514356012
+    second: recettes_23
+  - first:
+      213: 8704644140802348496
+    second: recettes_24
+  - first:
+      213: -2373571008763103076
+    second: recettes_25
+  - first:
+      213: 3052060752760322822
+    second: recettes_26
+  - first:
+      213: 5822766981701793281
+    second: recettes_27
+  - first:
+      213: -9015086743632264752
+    second: recettes_28
+  - first:
+      213: -6752116448996419633
+    second: recettes_29
+  - first:
+      213: 5846339163330080177
+    second: recettes_30
+  - first:
+      213: 4149875730904175688
+    second: recettes_31
+  - first:
+      213: 2387320727556915029
+    second: recettes_32
+  - first:
+      213: 2489802316136637447
+    second: recettes_33
+  - first:
+      213: -574702029417326087
+    second: recettes_34
+  - first:
+      213: -2431275528465954622
+    second: recettes_35
+  - first:
+      213: 503708568818052474
+    second: recettes_36
+  - first:
+      213: 8093855301537148680
+    second: recettes_37
+  - first:
+      213: 6784998051353195736
+    second: recettes_38
+  - first:
+      213: 4539337966279088384
+    second: recettes_39
+  - first:
+      213: -2289845896301846538
+    second: recettes_40
+  - first:
+      213: 8779204320329069794
+    second: recettes_41
+  - first:
+      213: 4953473499849049306
+    second: recettes_42
+  - first:
+      213: 2664784458399661498
+    second: recettes_43
+  - first:
+      213: -1422184754685573208
+    second: recettes_44
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: recettes_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 177
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba72ab4552ff1c545be02db6a945d3f0
+      internalID: 1757757905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recettes_1
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 0
+        width: 177
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7f6a360e46223d4bb1afe559518b150
+      internalID: -703592681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 96f4e935f6e28d149b43d23247754561
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      recettes_0: 1757757905
+      recettes_1: -703592681
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

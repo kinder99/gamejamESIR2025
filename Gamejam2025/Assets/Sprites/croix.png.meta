@@ -134,7 +134,12 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
+<<<<<<< HEAD
     nameFileIdTable: {}
+=======
+    nameFileIdTable:
+      croix_0: -7089530933276561733
+>>>>>>> cef0424d70b7c020780f20d477f989203bf147d6
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

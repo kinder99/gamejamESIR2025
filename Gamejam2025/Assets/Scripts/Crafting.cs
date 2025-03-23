@@ -1,18 +1,9 @@
 using System;
 using System.Linq;
 using System.Collections.Generic;
-using System.Security.Cryptography;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using System.Xml.Linq;
-using Mono.Cecil.Cil;
-using UnityEditor.PackageManager.Requests;
-using Unity.Mathematics;
 using Unity.VisualScripting;
-using TreeEditor;
-using UnityEngine.UI;
 using TMPro;
-using JetBrains.Annotations;
 public class Crafting : MonoBehaviour
 {
 
@@ -154,8 +145,12 @@ public class Crafting : MonoBehaviour
 
     // Update is called once per frame
     void Update()
-    {
-        timer -=  Time.deltaTime;
+    {   
+        if(!PauseMenu.pause){
+            timer -=  Time.deltaTime;
+            cooldown -= Time.deltaTime;
+        }
+        
         animator.SetInteger("Timer",(int)timer);
         cooldown -= Time.deltaTime;
         scoreText.text = score.ToString();
