@@ -19,6 +19,11 @@ TagManager:
   - iron
   - tree
   - mole
+  - bluestone
+  - mythril
+  - diamond
+  - gold
+  - coal
   layers:
   - Default
   - TransparentFX

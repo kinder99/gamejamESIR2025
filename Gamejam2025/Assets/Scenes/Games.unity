@@ -268,7 +268,6 @@ GameObject:
   - component: {fileID: 144034193}
   - component: {fileID: 144034196}
   - component: {fileID: 144034195}
-  - component: {fileID: 144034197}
   m_Layer: 0
   m_Name: candle
   m_TagString: Untagged
@@ -391,45 +390,6 @@ Animation:
   m_AnimatePhysics: 0
   m_UpdateMode: 0
   m_CullingType: 0
---- !u!114 &144034197
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 144034192}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d600719fa838534bb48ff3520e1c97f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  animator: {fileID: 144034195}
-  m_orders: []
-  m_objects: []
-  m_iron: []
-  m_wood: []
-  pickaxe: {fileID: 0}
-  shovel: {fileID: 0}
-  sword: {fileID: 0}
-  smallFurnace: {fileID: 0}
-  collier: {fileID: 0}
-  miTable: {fileID: 0}
-  foreuse: {fileID: 0}
-  lamp: {fileID: 0}
-  armure: {fileID: 0}
-  anneau: {fileID: 0}
-  timer: 10
-  loseState: 0
-  keyLogger: []
-  keys:
-  - z
-  - q
-  - s
-  - d
-  cooldown: 0.05
-  score: 0
-  scoreText: {fileID: 0}
-  multiplier: 1
 --- !u!1 &161163479
 GameObject:
   m_ObjectHideFlags: 0
