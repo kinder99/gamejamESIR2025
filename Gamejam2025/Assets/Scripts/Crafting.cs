@@ -249,8 +249,8 @@ public class Crafting : MonoBehaviour
                 Gauge o = boredomGauge.GetComponent<Gauge>();
                 o.Size = boredomScore / 20.0f;
                 Debug.Log(o.Size);
+                return selectedRecipe.item.name;
             }
-            return selectedRecipe.item.name;
             // remove items
         }
         return "";
