@@ -10,8 +10,6 @@ public class Movement : MonoBehaviour
 
     public float timer;
     private bool loseState;
-    public float timer;
-    private bool loseState;
     public Vector3 velocity;
     private Vector3 reference = Vector3.zero;
     public Vector3 facing;
@@ -26,12 +24,6 @@ public class Movement : MonoBehaviour
     }
 
     public bool moleImmunity;
-
-    void OnEnable()
-    {
-        timer = PlayerPrefs.GetFloat("timer");
-    }
-
     private void Update()
     {
         timer -= Time.deltaTime;
@@ -114,7 +106,6 @@ public class Movement : MonoBehaviour
                     // AJOUTER UN AU COMPTEUR DE BOIS !!!!!!!!!
                 }
             }
-
             
             animator.SetBool("Mining", true);
             StartCoroutine(waiter());
@@ -157,15 +148,6 @@ public class Movement : MonoBehaviour
         yield return new WaitForSeconds(0.4f);
         Destroy(mole);
         moleImmunity = false;
-    }
-
-    void OnApplicationQuit()
-    {
-        PlayerPrefs.DeleteAll();
-    }
-    void OnDisable()
-    {
-      PlayerPrefs.SetFloat("timer",timer);
     }
 
     void OnApplicationQuit()
