@@ -58,7 +58,7 @@ public class Movement : MonoBehaviour
         //Interaction with rocks
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            Debug.Log("space");
+            //Debug.Log("space");
             //Mine the rock
             float posX = ((int)Math.Abs(transform.position.x) + 0.5f) * transform.position.x / Math.Abs(transform.position.x);
             float posY = ((int)Math.Abs(transform.position.y - 0.5f) + 0.5f) * transform.position.y / Math.Abs(transform.position.y);
@@ -70,7 +70,7 @@ public class Movement : MonoBehaviour
             foreach (GameObject iron in irons)
             {
                 if (iron.transform.position == hitPosition){
-                    //Debug.Log("Fer détruit");
+                    iron.GetComponent<BreakableBlock>().destroy();
                     Destroy(iron);
                     // AJOUTER UN AU COMPTEUR DE FER !!!!!!!!!
                     Crafting.resources["iron"] += 1;
@@ -86,11 +86,59 @@ public class Movement : MonoBehaviour
             foreach (GameObject dirt in dirts)
             {
                 if (dirt.transform.position == hitPosition){
-                    //Debug.Log("Dirt détruit");
+                    dirt.GetComponent<BreakableBlock>().destroy();
                     Destroy(dirt);
-                    Crafting.resources["dirt"] += 1;
+                    // Ajoute UN AU COMPTEUR DE TERRE !!!!
+                }
+            }
 
-                    Debug.Log("Dirt : " + Crafting.resources["dirt"]);
+            GameObject[] golds = GameObject.FindGameObjectsWithTag("gold");
+            foreach (GameObject gold in golds)
+            {
+                if (gold.transform.position == hitPosition){
+                    gold.GetComponent<BreakableBlock>().destroy();
+                    Destroy(gold);
+                    // AJOUTER UN AU COMPTEUR D'OR !!!!!!!!!
+                }
+            }
+
+            GameObject[] coals = GameObject.FindGameObjectsWithTag("coal");
+            foreach (GameObject coal in coals)
+            {
+                if (coal.transform.position == hitPosition){
+                    coal.GetComponent<BreakableBlock>().destroy();
+                    Destroy(coal);
+                    // AJOUTER UN AU COMPTEUR DE COAL !!!!!!!!!
+                }
+            }
+
+            GameObject[] diamonds = GameObject.FindGameObjectsWithTag("diamond");
+            foreach (GameObject diamond in diamonds)
+            {
+                if (diamond.transform.position == hitPosition){
+                    diamond.GetComponent<BreakableBlock>().destroy();
+                    Destroy(diamond);
+                    // AJOUTER UN AU COMPTEUR DE DIAMANT !!!!!!!!!
+                }
+            }
+
+            GameObject[] mythrils = GameObject.FindGameObjectsWithTag("mythril");
+            foreach (GameObject mythril in mythrils)
+            {
+                if (mythril.transform.position == hitPosition){
+                    mythril.GetComponent<BreakableBlock>().destroy();
+                    Destroy(mythril);
+                    // AJOUTER UN AU COMPTEUR DE MYTHRIL !!!!!!!!!
+                }
+            }
+
+            GameObject[] bluestones = GameObject.FindGameObjectsWithTag("bluestone");
+            foreach (GameObject bluestone in bluestones)
+            {
+                if (bluestone.transform.position == hitPosition){
+                    bluestone.GetComponent<BreakableBlock>().destroy();
+                    Destroy(bluestone);
+                    // AJOUTER UN AU COMPTEUR DE BLUESTONE !!!!!!!!!
                 }
             }
 
@@ -121,7 +169,7 @@ public class Movement : MonoBehaviour
                     if (mole.transform.position == playerposition){
                         mole.GetComponent<Mole>().jumpOut();
                         // RETIRER UN OU DEUX RESSOURCES
-                        Debug.Log("JE TE RETIRE DES RESSOURCESSSSS");
+                        //Debug.Log("JE TE RETIRE DES RESSOURCESSSSS");
                         moleImmunity = true;
                         StartCoroutine(waiterbis(mole));
                     }
