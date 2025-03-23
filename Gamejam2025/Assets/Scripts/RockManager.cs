@@ -157,6 +157,10 @@ public class RockManager : MonoBehaviour
         if ((0.01f*x+0.1f*x*x)/100 > temp){
             //Debug.Log("Ca s'ecroule");
             //CA SECROUUUUUUULLLLLLLLLLLLLLLLLLLLLLEEEEEEEEEEEEEEEEEEEEE
+            string[] biomes = new string[] { "iron", "coal", "dirt", "gold", "diamond", "mithril", "bluestone", "wood"};
+            foreach (string str in biomes){
+                Crafting.resources[str] /= 2;
+            }
             Menu_Manager.Change_scene("Games");
         }
     }

@@ -74,10 +74,7 @@ public class Movement : MonoBehaviour
                     Destroy(iron);
                     // AJOUTER UN AU COMPTEUR DE FER !!!!!!!!!
                     Crafting.resources["iron"] += 1;
-                    Debug.Log("Iron : " + Crafting.resources["iron"]);
-
-                    Crafting.resources["iron"] += 1;
-                    Debug.Log("Iron : " + Crafting.resources["iron"]);
+                    //Debug.Log("Iron : " + Crafting.resources["iron"]);
 
                 }
             }
@@ -88,7 +85,9 @@ public class Movement : MonoBehaviour
                 if (dirt.transform.position == hitPosition){
                     dirt.GetComponent<BreakableBlock>().destroy();
                     Destroy(dirt);
-                    // Ajoute UN AU COMPTEUR DE TERRE !!!!
+                    // Ajoute UN AU COMPTEUR DE TERRE !!!
+                    Crafting.resources["dirt"] += 1;
+                    //Debug.Log("Dirt : " + Crafting.resources["dirt"]);
                 }
             }
 
@@ -99,6 +98,8 @@ public class Movement : MonoBehaviour
                     gold.GetComponent<BreakableBlock>().destroy();
                     Destroy(gold);
                     // AJOUTER UN AU COMPTEUR D'OR !!!!!!!!!
+                    Crafting.resources["gold"] += 1;
+                    //Debug.Log("Gold : " + Crafting.resources["gold"]);
                 }
             }
 
@@ -109,6 +110,8 @@ public class Movement : MonoBehaviour
                     coal.GetComponent<BreakableBlock>().destroy();
                     Destroy(coal);
                     // AJOUTER UN AU COMPTEUR DE COAL !!!!!!!!!
+                    Crafting.resources["coal"] += 1;
+                    //Debug.Log("Coal : " + Crafting.resources["coal"]);
                 }
             }
 
@@ -119,6 +122,8 @@ public class Movement : MonoBehaviour
                     diamond.GetComponent<BreakableBlock>().destroy();
                     Destroy(diamond);
                     // AJOUTER UN AU COMPTEUR DE DIAMANT !!!!!!!!!
+                    Crafting.resources["diamond"] += 1;
+                    //Debug.Log("Diamond : " + Crafting.resources["diamond"]);
                 }
             }
 
@@ -129,6 +134,8 @@ public class Movement : MonoBehaviour
                     mythril.GetComponent<BreakableBlock>().destroy();
                     Destroy(mythril);
                     // AJOUTER UN AU COMPTEUR DE MYTHRIL !!!!!!!!!
+                    Crafting.resources["mithril"] += 1;
+                    //Debug.Log("Mithril : " + Crafting.resources["mithril"]);
                 }
             }
 
@@ -139,6 +146,8 @@ public class Movement : MonoBehaviour
                     bluestone.GetComponent<BreakableBlock>().destroy();
                     Destroy(bluestone);
                     // AJOUTER UN AU COMPTEUR DE BLUESTONE !!!!!!!!!
+                    Crafting.resources["bluestone"] += 1;
+                    //Debug.Log("Bluestone : " + Crafting.resources["bluestone"]);
                 }
             }
 
@@ -149,6 +158,8 @@ public class Movement : MonoBehaviour
                     //Debug.Log("Arbre détruit");
                     Destroy(tree);
                     // AJOUTER UN AU COMPTEUR DE BOIS !!!!!!!!!
+                    Crafting.resources["wood"] += 1;
+                    //Debug.Log("Wood : " + Crafting.resources["wood"]);
                 }
             }
             
@@ -170,6 +181,11 @@ public class Movement : MonoBehaviour
                         mole.GetComponent<Mole>().jumpOut();
                         // RETIRER UN OU DEUX RESSOURCES
                         //Debug.Log("JE TE RETIRE DES RESSOURCESSSSS");
+                        int number = UnityEngine.Random.Range(1,10);
+                        string[] biomes = new string[] { "iron", "coal", "dirt", "gold", "diamond", "mithril", "bluestone", "wood"};
+                        string randomString = biomes[UnityEngine.Random.Range (0, biomes.Length)];
+                        Crafting.resources[randomString] -= number;
+                        if (Crafting.resources[randomString]<0){Crafting.resources[randomString] = 0;}
                         moleImmunity = true;
                         StartCoroutine(waiterbis(mole));
                     }
