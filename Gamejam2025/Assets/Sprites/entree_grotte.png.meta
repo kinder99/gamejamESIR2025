@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      entree_grotte_0: 6245980763683453511
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

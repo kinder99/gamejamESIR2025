@@ -17,6 +17,8 @@ public class Movement : MonoBehaviour
     public GameObject rockManager;
     public GameObject gnome_beta_4_11;
 
+    public bool moleImmunity;
+
     void OnEnable()
     {
         timer = PlayerPrefs.GetFloat("timer");
@@ -131,6 +133,13 @@ public class Movement : MonoBehaviour
     {
         yield return new WaitForSeconds(0.4f);
         animator.SetBool("Mining", false);
+    }
+
+    IEnumerator waiterbis(GameObject mole)
+    {
+        yield return new WaitForSeconds(0.4f);
+        Destroy(mole);
+        moleImmunity = false;
     }
 
     void OnApplicationQuit()
