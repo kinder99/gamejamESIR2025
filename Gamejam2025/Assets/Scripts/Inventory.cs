@@ -21,13 +21,13 @@ public class Inventory : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        iron.text = "Iron : " + Crafting.resources["iron"];
-        wood.text = "Wood : " + Crafting.resources["wood"];
-        dirt.text = "Dirt : " + Crafting.resources["dirt"];
-        diamond.text = "Diamond : " + Crafting.resources["diamond"];
-        gold.text = "Gold : " + Crafting.resources["gold"];
-        coal.text = "Coal : " + Crafting.resources["coal"];
-        mithril.text = "Mithril : " + Crafting.resources["mithril"];
-        bluestone.text = "Bluestone : " + Crafting.resources["bluestone"];
+        iron.text = "Iron (a) : " + Crafting.resources["iron"];
+        wood.text = "Wood (z) : " + Crafting.resources["wood"];
+        dirt.text = "Dirt (e) : " + Crafting.resources["dirt"];
+        diamond.text = "Diamond (r) : " + Crafting.resources["diamond"];
+        gold.text = "Gold (t) : " + Crafting.resources["gold"];
+        coal.text = "Coal (y) : " + Crafting.resources["coal"];
+        mithril.text = "Mithril (u) : " + Crafting.resources["mithril"];
+        bluestone.text = "Bluestone (i) : " + Crafting.resources["bluestone"];
     }
 }
